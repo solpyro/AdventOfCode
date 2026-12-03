@@ -11,3 +11,7 @@ Easy enough to count the frequency into a map, convert the map to an array and o
 I was pleased with my approach for handling the waypoints and how lightweight the program actually was.
 
 Part 2 was a little more complicated, but satisfying that I got the answer with the first try
+
+## Day 3: Foggy Forest ⭐
+
+This was a a straightforward puzzle, to the point that I was almost about to accidentally implement finding every _rectangle_ until I realized that finding perfect squares was a much easier subset.
