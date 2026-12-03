@@ -1,8 +1,3 @@
-const example1 = "obbvb";   // 16
-const example2 = "roygbv";  // 11
-const example3 = "vbgyor";  // 30
-const example4 = "vvvvvv";  // 35
-
 function runProgram(input) {
     const waypoints = "roygbv";
     let pointer = 0;
@@ -22,12 +17,56 @@ function runProgram(input) {
     return count;
 }
 
+function reorderProgram(input) {
+    const waypoints = "roygbv";
+    let program = "";
+    let pointer = 0;
+
+    let waypointFreqs = {};
+    for (let i = 0; i < input.length; i++) {
+        if (!waypointFreqs[input[i]]) waypointFreqs[input[i]] = 0;
+        waypointFreqs[input[i]]++;
+    }
+
+    while(program.length < input.length) {
+        let nextLetter = getNextLetter(pointer, waypoints, waypointFreqs);
+        program += nextLetter;
+        pointer = waypoints.indexOf(nextLetter);
+    }
+
+    return program;
+}
+
+function getNextLetter(pointer, waypoints, waypointFreqs) {
+    for (let i = 0; i < waypoints.length; i++) {
+        let nextBestPointer = pointer-i;
+        if(nextBestPointer < 0) nextBestPointer += waypoints.length;
+        let nextBest = waypoints[nextBestPointer];
+
+        if(waypointFreqs[nextBest] > 0) {
+            waypointFreqs[nextBest]--;
+            return nextBest;
+        }
+    }
+}
+
 function part1(input) {
     let count = runProgram(input);
     console.log(`Part 1: ${count}`);
 }
 
-part1(example1);
-part1(example2);
-part1(example3);
-part1(example4);
+part1("obbvb");     // 16
+part1("roygbv");    // 11
+part1("vbgyor");    // 30
+part1("vvvvvv");    // 35
+
+function part2(input) {
+    let program = reorderProgram(input);
+    let count = runProgram(program);
+    console.log(`Part 2: ${count} <= ${program}`);
+}
+
+part2("rybryb");            //  32, rrbbyy
+part2("vrvbvg");            //  33, rvvvbg
+part2("groovyyoyo");        //  55, rvgyyyoooo
+part2("roygbvroygbvroygbv");// 103, rrrvvvbbbgggyyyooo
