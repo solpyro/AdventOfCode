@@ -13,12 +13,39 @@ function squaresStartingAt(i, j, map) {
     }
     return count;
 }
-function countSquares(map) {
+function rotatingSquaresStartingAt(i, j, map) {
+    let count = 0;
+    for (let di = 0; i + di < map.length; di++) {
+        for (let dj = 1; j + dj < map[i].length; dj++) {
+            if(inBounds(i, j, di, dj, map) 
+            && (map[i][j] === tree &&
+                map[i + di][j + dj] === tree &&
+                map[i + di + dj][j + dj - di] === tree &&
+                map[i + dj][j - di] === tree)) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+function inBounds(i, j, di, dj, map) {
+    return i >= 0 
+        && j >= 0 
+        && i + di < map.length 
+        && j + dj < map[i].length 
+        && i + di + dj < map.length 
+        && j + dj - di >= 0 
+        && j + dj - di < map[i + di + dj].length 
+        && i + dj < map.length 
+        && j - di >= 0 
+        && j - di < map[i + dj].length;
+}
+function countSquares(map, squareFinder) {
     let count = 0;
     for (let i = 0; i < map.length - 1; i++) {
         for (let j = 0; j < map[i].length - 1; j++) {
             if (map[i][j] === tree) {
-                count += squaresStartingAt(i, j, map);
+                count += squareFinder(i, j, map);
             }
         }
     }
@@ -27,8 +54,8 @@ function countSquares(map) {
 
 function part1(input) {
     const map = parseInput(input);
-    const count = countSquares(map);
-    console.log(`Part1: ${count} squares`);
+    const count = countSquares(map, squaresStartingAt);
+    console.log(`Part 1: ${count} squares`);
 }
 
 const example_oneSquare = [
@@ -53,6 +80,9 @@ const example_oneSquare = [
 .#.#.
 .##.#`
 ];  
+for (const example of example_oneSquare) {
+    part1(example);
+}
 const example_twoSquare = [
 `#..#
 .##.
@@ -79,9 +109,6 @@ const example_twoSquare = [
 #.##.
 ..##.`
 ];
-for (const example of example_oneSquare) {
-    part1(example);
-}
 for (const example of example_twoSquare) {
     part1(example);
 }
@@ -97,5 +124,74 @@ part1( // 30 squares
 #####
 #####
 #####
-#####`);
+#####`
+);
 
+function part2(input) {
+    const map = parseInput(input);
+    const count = countSquares(map, rotatingSquaresStartingAt);
+    console.log(`Part 2: ${count} squares`);
+}
+
+const example_oneSquareRotated = [
+`#...#
+.....
+.....
+.....
+#...#`,
+`.#...
+....#
+.....
+#....
+...#.`,
+`..#..
+.....
+#...#
+.....
+..#..`,
+`....#..
+.......
+#......
+.......
+......#
+.......
+..#....`
+];
+for (const example of example_oneSquareRotated) {
+    part2(example);
+}
+const example_sixSquareRotated = [
+`#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#`,
+`..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..`
+];
+for (const example of example_sixSquareRotated) {
+    part2(example);
+}
+part2( // 5 squares
+`#.###
+.##.#
+##.##
+.#.#.
+.##.#`
+);
+part2( // 196 squares
+`#######
+#######
+#######
+#######
+#######
+#######
+#######`
+);
