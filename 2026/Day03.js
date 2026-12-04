@@ -1,3 +1,7 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const input = fs.readFileSync(path.join(__dirname, "Day03.txt"), "utf8").replace(/\r\n/g, "\n").trimEnd();
+
 const tree = "#";
 const ground = ".";
 
@@ -195,3 +199,7 @@ part2( // 196 squares
 #######
 #######`
 );
+
+console.log("--- Answers ---");
+part1(input);
+part2(input);

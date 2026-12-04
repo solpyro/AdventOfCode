@@ -1,3 +1,7 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const input = fs.readFileSync(path.join(__dirname, "Day04.txt"), "utf8").replace(/\r\n/g, "\n").trimEnd();
+
 function cookieFitsPattern(cookie, barcode) {
     for (let i = 0; i < barcode.length; i += cookie.length) {
         console.log(`Checking cookie against barcode segment starting at index ${i}, cookie is ${cookie.join("")}`);
@@ -98,3 +102,7 @@ b?g??
 ??
 ?????
 ?r??v?r`);
+
+console.log("--- Answers ---");
+part1(input);
+part2(input);

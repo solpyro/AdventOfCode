@@ -1,3 +1,7 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const input = fs.readFileSync(path.join(__dirname, "Day02.txt"), "utf8").replace(/\r\n/g, "\n").trimEnd();
+
 function runProgram(input) {
     const waypoints = "roygbv";
     let pointer = 0;
@@ -70,3 +74,7 @@ part2("rybryb");            //  32, rrbbyy
 part2("vrvbvg");            //  33, rvvvbg
 part2("groovyyoyo");        //  55, rvgyyyoooo
 part2("roygbvroygbvroygbv");// 103, rrrvvvbbbgggyyyooo
+
+console.log("--- Answers ---");
+part1(input);
+part2(input);
