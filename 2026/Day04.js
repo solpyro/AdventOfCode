@@ -1,7 +1,3 @@
-function parseInput(input) {
-    return input.split("\n");
-}
-
 function cookieFitsPattern(cookie, barcode) {
     for (let i = 0; i < barcode.length; i += cookie.length) {
         console.log(`Checking cookie against barcode segment starting at index ${i}, cookie is ${cookie.join("")}`);
@@ -60,7 +56,7 @@ function calculateMinimumInstruction(barcode) {
 }
 
 function part1(input) {
-    const barcodes = parseInput(input);
+    const barcodes = input.split("\n");
     let instructions = [];
 
     for (const barcode of barcodes) {
@@ -78,3 +74,27 @@ o??v???y
 ??bg?v??
 ??b?????
 ???`);
+
+function part2(input) {
+    const barcode = input.replace(/\n/g, "");
+
+    const instruction = calculateMinimumInstruction(barcode);
+
+    console.log(instruction);
+    console.log(`Part 2: ${instruction.length}`);
+}
+
+part2(`rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r`);
