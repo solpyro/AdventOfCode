@@ -17,3 +17,7 @@ Part 2 was a little more complicated, but satisfying that I got the answer with 
 This was a a straightforward puzzle, to the point that I was almost about to accidentally implement finding every _rectangle_ until I realized that finding perfect squares was a much easier subset.
 
 I knew there must be a way to scan all sizes and rotations of square in a discrete grid, but I couldn't derive it fast enough so I had a [short discussion with Gemini](https://share.google/aimode/rVj3slwGjunWsjuM9) that gave me enough understanding to construct the algorithm I wanted.
+
+## Day 4: Perilous Pier ⭐
+
+The problem space here was daunting, but I chipped away at it until I had some plan in mind. It still took most of the day's free moments to implement part 1.
