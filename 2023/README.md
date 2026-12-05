@@ -104,3 +104,19 @@ I thought part 1 was too opaque, but after laying it out in pseudocode, I slowly
 After soume rough debugging (FSI is not nice for that, especially when the problem's somewhere inside a looping function) I realsied that the problem was my halting condition (no beam heads) would never occur thanks to loops in the path. With some reworking, I was able to track the change in energy each frame instead, but still ran into issues, as there are some frames that do not update even though the patten is not complete, when beams travel through the same cells but in different directions. Eventually, I figured out I could skip the looping beams by keeping a log of all processed beams and discarding any we've already covered.
 
 Part 2 was a reletively simple extension. All I had to do was encapsulate everything I did in part 1 so that I could fire the beam in from every possible starting position and pick the highest result. process took a while, but it got the job done.
+
+## Day 17: Clumsy Crucible
+
+Here comes the A* pathfiner...
+
+## Day 18: Lavaduct Lagoon
+
+## Day 19: Aplenty
+
+Gotta write a tokeniser and parser
+
+## Day 20: Pulse Propagation
+
+This seems like another tokeniser problem
+
+## Day 21: Step Counter
