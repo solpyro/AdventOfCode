@@ -26,4 +26,6 @@ I was worried that my code wouldn't stand up to part 2, but everything went smoo
 
 ## Day 5: Rhythmic Factory ⭐
 
-Building a fun little calculator
+Building a fun little calculator. Part 1 was nice and easy, but part 2 really exploded tohe problem space. Fortunately for me, I already have "press _a_ button" abstracted to its own function, but now I feel the call of `branching recursion` to cover all possile button presses.
+
+I'm pretty sure my recursive, depth-first tree function is correct, but at some point I exceeded the call stack depth.

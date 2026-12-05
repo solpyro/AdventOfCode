@@ -35,7 +35,6 @@ function pressThreeButtons(button1, button2, button3) {
 
 function part1(input) {
     let buttons = parseInput(input);
-    console.log(`Parsed buttons: ${buttons.join(", ")}`);
 
     let numbers = [];
     for(let i = 0; i < buttons.length; i++) {
@@ -53,5 +52,33 @@ function part1(input) {
 
 part1(`[9] [*9] [/2] [1->9] [oct] [bksp]`);
 
-console.log("--- Answers ---");
-part1(input);
+function pressAllTheButtons(buttons, currentValue, index, numbers) {
+    for(let button of buttons) {
+        let newValue = pressButton(currentValue, button);
+        
+        if(newValue.toString().length > 5) {
+            continue;
+        }
+        
+        if(!numbers.has(newValue)) {
+            numbers.add(newValue);
+            pressAllTheButtons(buttons, newValue, index + 1, numbers);
+        }
+    }
+}
+
+function part2(input) {
+    let buttons = parseInput(input);
+
+    let numbers = new Set([0]);
+    pressAllTheButtons(buttons, 0, 0, numbers);
+
+    console.log(`Possible numbers: ${[...numbers].join(", ")}`);
+    console.log(`Part 2: ${[...numbers].reduce((a, b) => a + b, 0)}`);
+}
+
+part2(`[9] [*9] [/2] [1->9] [oct] [bksp]`);
+
+// console.log("--- Answers ---");
+// part1(input);
+// part2(input);
