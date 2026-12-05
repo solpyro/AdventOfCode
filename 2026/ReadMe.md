@@ -23,3 +23,7 @@ I knew there must be a way to scan all sizes and rotations of square in a discre
 The problem space here was daunting, but I chipped away at it until I had some plan in mind. It still took most of the day's free moments to implement part 1.
 
 I was worried that my code wouldn't stand up to part 2, but everything went smoothly
+
+## Day 5: Rhythmic Factory ⭐
+
+Building a fun little calculator
