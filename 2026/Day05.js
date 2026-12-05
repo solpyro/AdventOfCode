@@ -52,26 +52,27 @@ function part1(input) {
 
 part1(`[9] [*9] [/2] [1->9] [oct] [bksp]`);
 
-function pressAllTheButtons(buttons, currentValue, index, numbers) {
-    for(let button of buttons) {
-        let newValue = pressButton(currentValue, button);
-        
-        if(newValue.toString().length > 5) {
-            continue;
-        }
-        
-        if(!numbers.has(newValue)) {
-            numbers.add(newValue);
-            pressAllTheButtons(buttons, newValue, index + 1, numbers);
-        }
-    }
-}
-
 function part2(input) {
     let buttons = parseInput(input);
 
     let numbers = new Set([0]);
-    pressAllTheButtons(buttons, 0, 0, numbers);
+    let search = [0];
+    while (search.length > 0) {
+        let currentValue = search.pop();
+
+        for(let button of buttons) {
+            let newValue = pressButton(currentValue, button);
+        
+            if(newValue.toString().length > 4) {
+                continue;
+            }
+        
+            if(!numbers.has(newValue)) {
+                numbers.add(newValue);
+                search.push(newValue);
+            }
+        }
+    }
 
     console.log(`Possible numbers: ${[...numbers].join(", ")}`);
     console.log(`Part 2: ${[...numbers].reduce((a, b) => a + b, 0)}`);
@@ -79,6 +80,6 @@ function part2(input) {
 
 part2(`[9] [*9] [/2] [1->9] [oct] [bksp]`);
 
-// console.log("--- Answers ---");
-// part1(input);
-// part2(input);
+console.log("--- Answers ---");
+part1(input);
+part2(input);

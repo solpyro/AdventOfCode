@@ -24,8 +24,8 @@ The problem space here was daunting, but I chipped away at it until I had some p
 
 I was worried that my code wouldn't stand up to part 2, but everything went smoothly
 
-## Day 5: Rhythmic Factory ⭐
+## Day 5: Rhythmic Factory ⭐⭐
 
 Building a fun little calculator. Part 1 was nice and easy, but part 2 really exploded tohe problem space. Fortunately for me, I already have "press _a_ button" abstracted to its own function, but now I feel the call of `branching recursion` to cover all possile button presses.
 
-I'm pretty sure my recursive, depth-first tree function is correct, but at some point I exceeded the call stack depth.
+I'm pretty sure my recursive, depth-first tree function is correct, but at some point I exceeded the call stack depth. After pivoting to a collection of candidates (qualifying me for a [NASA position](https://www.reddit.com/r/TechNook/comments/1vwx061/nasa_doesnt_allow_recursion_in_their_code_here_is/)?) I was able to earn the second star.
