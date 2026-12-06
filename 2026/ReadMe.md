@@ -30,6 +30,6 @@ Building a fun little calculator. Part 1 was nice and easy, but part 2 really ex
 
 I'm pretty sure my recursive, depth-first tree function is correct, but at some point I exceeded the call stack depth. After pivoting to a collection of candidates (qualifying me for a [NASA position](https://www.reddit.com/r/TechNook/comments/1vwx061/nasa_doesnt_allow_recursion_in_their_code_here_is/)?) I was able to earn the second star.
 
-## Day 6: Obscured Airfield
+## Day 6: Obscured Airfield ⭐
 
-This seems like a blow-up in difficulty; or at least problem size.
+This seems like a blow-up in difficulty; or at least problem size. A solid few hours in and I was working towards reconstructing the complete grid, but there were too many typos, bugs and confusing x & y. Retruning to it later, I was able to spot and fix a couple of the issues, and eventally realised that my lists of corners, edges and inenrs were strings not numbers, so not filtering anything.

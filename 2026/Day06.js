@@ -45,13 +45,13 @@ function sortCornersEdgesInners(network) {
     for(const key of Object.keys(network)){
         switch(network[key].size) {
             case 2:
-                corners.push(key);
+                corners.push(parseInt(key));
                 break;
             case 3:
-                edges.push(key);
+                edges.push(parseInt(key));
                 break;
             default:
-                inners.push(key);
+                inners.push(parseInt(key));
                 break;
         }
     }
@@ -71,7 +71,7 @@ function mapNetworkToGrid(network) {
     grid[0][1] = [...network[corners[0]]][0];
     // top edge (includes top right corner)
     for(let i=1; i<squareSize-1; i++) {
-        grid[0][i+1] = [...network[grid[0][i]]].find(node => !inners.includes(node));
+        grid[0][i+1] = [...network[grid[0][i]]].find(node => !inners.includes(node) && node !== grid[0][i-1]);
     }
     
     //all other rows
@@ -83,16 +83,13 @@ function mapNetworkToGrid(network) {
                 let placed = [grid[j-1][i+1]];
                 if(j>1) placed.push(grid[j-2][i]);
                 
-                console.log(connectionsAbove, placed, connectionsAbove.find(node => !placed.includes(node)), i, j);
-                grid[i][j] = connectionsAbove.find(node => !placed.includes(node));
-                console.log(grid[i][j])
+                grid[j][i] = connectionsAbove.find(node => !placed.includes(node));
             } else {   
                 // find conencted to [j-1, i] and [j, i-1]
                 let connectionsAbove = [...network[grid[j-1][i]]];
-                console.log(j, i-1,grid[j][i-1],network[grid[j][i-1]]);
                 let connectionsLeft = [...network[grid[j][i-1]]];
 
-                grid[i][j] = connectionsAbove.find(node => connectionsLeft.includes(node) && node !== grid[j-1][i-1]);
+                grid[j][i] = connectionsAbove.find(node => connectionsLeft.includes(node) && node !== grid[j-1][i-1]);
             }
         }
     }
@@ -105,7 +102,6 @@ function part1(input) {
 
     const network = mapFullNetwork(connections);
     const grid = mapNetworkToGrid(network);
-    console.log(grid);
     const centerLight = grid[Math.floor(grid.length/2)][Math.floor(grid.length/2)];
 
     console.log(`Part 1: ${centerLight}`);
@@ -119,4 +115,4 @@ part1(`7-8
 3-1
 8-3`);
 
-// part1(input);
+part1(input);
