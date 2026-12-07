@@ -97,11 +97,16 @@ function mapNetworkToGrid(network) {
     return grid
 }
 
+function mapConnectionsToGrid(connections) {
+    const network = mapFullNetwork(connections);
+    const grid = mapNetworkToGrid(network);
+    return grid;
+}
+
 function part1(input) {
     let connections = parseInuput(input);
 
-    const network = mapFullNetwork(connections);
-    const grid = mapNetworkToGrid(network);
+    const grid = mapConnectionsToGrid(connections);
     const centerLight = grid[Math.floor(grid.length/2)][Math.floor(grid.length/2)];
 
     console.log(`Part 1: ${centerLight}`);
@@ -115,4 +120,34 @@ part1(`7-8
 3-1
 8-3`);
 
-part1(input);
+function findNodeInGrid(grid, node) {
+    for(let x=0; x<grid.length; x++) {
+        for(let y=0; y<grid[x].length; y++) {
+            if(grid[x][y] === node) {
+                return [x, y];
+            }
+        }
+    }    
+}
+
+function part2(input, targetNode) {
+    let connections = parseInuput(input);
+    const network = mapConnectionsToGrid(connections);
+
+    console.log(1, findNodeInGrid(network, 1));
+    console.log(2, findNodeInGrid(network, 2));
+    console.log(3, findNodeInGrid(network, 3));
+    console.log(targetNode, findNodeInGrid(network, targetNode));
+}
+
+part2(`7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3`, 7);
+
+// console.log("--- Answers ---);
+// part1(input);
+part2(input, 2026);
