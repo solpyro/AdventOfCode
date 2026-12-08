@@ -33,3 +33,7 @@ I'm pretty sure my recursive, depth-first tree function is correct, but at some 
 ## Day 6: Obscured Airfield ⭐
 
 This seems like a blow-up in difficulty; or at least problem size. A solid few hours in and I was working towards reconstructing the complete grid, but there were too many typos, bugs and confusing x & y. Retruning to it later, I was able to spot and fix a couple of the issues, and eventally realised that my lists of corners, edges and inenrs were strings not numbers, so not filtering anything.
+
+## Day 7: Lava Flows ⭐
+
+A little Regex and not-quite-recursion makes light work of the input.
