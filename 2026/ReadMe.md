@@ -39,3 +39,7 @@ This seems like a blow-up in difficulty; or at least problem size. A solid few h
 A little Regex and not-quite-recursion makes light work of the input.
 
 I thought the trick would be that the call stack would be too deep for part 2, but it's worse: `X` is derived from `QTCBFF` _which has no definition of it's own_ and is only referenced as a datum for `J`. Is the input broken? According to [a reddit post](https://www.reddit.com/r/adventofcode/comments/1yfi195/day_7_part_2_imposter_syndrome/), I might have to understand and implement a [Gauss-Jordan elimination algorithm](https://en.wikipedia.org/wiki/Gaussian_elimination) (although I have no idea how)
+
+## Day 8: Word Pass ⭐
+
+Clearly generating the complete stream is inefficient, but for both the example and my input, the start and length were short enough that it didn't matter.
