@@ -43,3 +43,5 @@ I thought the trick would be that the call stack would be too deep for part 2, b
 ## Day 8: Word Pass ⭐
 
 Clearly generating the complete stream is inefficient, but for both the example and my input, the start and length were short enough that it didn't matter.
+
+As with yesterday, there must be some special algorithm that I should be using. The naive solution of just adding 100000000000000 to the start clearly isn't enough (as my run on the test data _still_ hasn't completed).

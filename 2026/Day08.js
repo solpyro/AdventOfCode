@@ -48,5 +48,18 @@ part1(
 Password start: 60
 Password length: 8`);
 
-console.log("--- Answers ---");
-part1(input);
+function part2(input) {
+    const parameters = parseInput(input);
+    parameters.start += 100000000000000; // Adjust start for part 2
+    const password = generatePassword(parameters);
+    console.log(`Part 2: ${password}`);
+}
+
+part2(
+`Seed: abcde
+Password start: 60
+Password length: 8`);
+
+// console.log("--- Answers ---");
+// part1(input);
+// part2(input);
