@@ -37,3 +37,5 @@ This seems like a blow-up in difficulty; or at least problem size. A solid few h
 ## Day 7: Lava Flows ⭐
 
 A little Regex and not-quite-recursion makes light work of the input.
+
+I thought the trick would be that the call stack would be too deep for part 2, but it's worse: `X` is derived from `QTCBFF` _which has no definition of it's own_ and is only referenced as a datum for `J`. Is the input broken?

@@ -68,5 +68,13 @@ SHOVEL is between F and C
 F is at 9960,13817
 D is between E and B`);
 
+function part2(input) {
+    let points = parseInput(input);
+    let pointPositions = resolvePositionsOf(points, "X");
+
+    console.log(`Part 2: ${pointPositions.x},${pointPositions.y}`);
+}
+
 console.log("--- Answers ---");
 part1(input);
+part2(input);
