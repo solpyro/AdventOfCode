@@ -51,6 +51,7 @@ Password length: 8`);
 function part2(input) {
     const parameters = parseInput(input);
     parameters.start += 100000000000000; // Adjust start for part 2
+    // For part 2, the password start is significantly increased, extending the seed is not feasable.
     const password = generatePassword(parameters);
     console.log(`Part 2: ${password}`);
 }

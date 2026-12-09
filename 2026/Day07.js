@@ -70,6 +70,9 @@ D is between E and B`);
 
 function part2(input) {
     let points = parseInput(input);
+    
+    // The point "X" is defined by "QTCBFF" which has no definition
+    // Need to implement another way to infer the position of "X" based on other points
     let pointPositions = resolvePositionsOf(points, "X");
 
     console.log(`Part 2: ${pointPositions.x},${pointPositions.y}`);

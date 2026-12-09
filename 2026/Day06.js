@@ -137,6 +137,12 @@ function part2(input, targetNode) {
     console.log(1, findNodeInGrid(network, 1));
     console.log(2, findNodeInGrid(network, 2));
     console.log(3, findNodeInGrid(network, 3));
+
+    //transform the grid so that:
+    // The light with ID 1 goes at coordinates 47,30.
+    // The light with ID 2 goes at coordinates 29,59.
+    // The light with ID 3 goes at coordinates 56,35.
+
     console.log(targetNode, findNodeInGrid(network, targetNode));
 }
 
