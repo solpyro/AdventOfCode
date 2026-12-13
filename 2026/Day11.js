@@ -67,6 +67,12 @@ acc = 4769 - acc if acc < 2385
 acc = acc + -359`, 2026)
 console.log(`Part 1: ${example} = 3545`);
 
+function part2(input) {
+    // run the programme backwards, inverting each operation, starting from the target value, and find the initial value of acc that would lead to the target value after executing all operations.
+    // note that the conditional should be applied and checked if it _would_ have been applied the other way
+}
+
 console.log("--- Answers ---");
 const input = fs.readFileSync(path.join(__dirname, "Day11.txt"), "utf8").replace(/\r\n/g, "\n").trimEnd();
 console.log(`Part 1: ${part1(input, 2026)}`);
+// console.log(`Part 2: ${part2(input, 2026)}`);
