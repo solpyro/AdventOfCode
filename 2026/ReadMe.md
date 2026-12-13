@@ -53,3 +53,7 @@ Here's the A\* day we were waiting for, albeit with a little twist.
 ## Day 11: Sprawling Warehouse ⭐
 
 It looks like I'm writing an emulator in Javascript for this. Actually, the language was so simple that it didn't take long at all to complete part 1.
+
+## Day 12: Unfathomable Workshop
+
+I know what I must do, but I don't know if I can...
