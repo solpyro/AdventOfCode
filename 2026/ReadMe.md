@@ -53,9 +53,9 @@ I had to print my circuit board and then figured the trick was to look for singl
 
 I'm not really sure where to start on part 2...
 
-## Day 10: Icy Expanse
+## Day 10: Icy Expanse ⭐
 
-Here's the A\* day we were waiting for, albeit with a little twist.
+Here's the A\* day we were waiting for, albeit with a little twist. Alright, I used BFS in the end, but in the end it was easy enough.
 
 ## Day 11: Sprawling Warehouse ⭐
 
