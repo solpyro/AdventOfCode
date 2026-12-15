@@ -66,3 +66,4 @@ It looks like I'm writing an emulator in Javascript for this. Actually, the lang
 ## Day 12: Unfathomable Workshop
 
 I know what I must do, but I don't know if I can...
+Ok, I tried, but I got `JavaScript heap out of memory`, presumably while trying to expand the map to it's 9765625x9765625 size. Presumably, I should have some kind of "inflate in time" system in place.
