@@ -57,6 +57,8 @@ I'm not really sure where to start on part 2...
 
 Here's the A\* day we were waiting for, albeit with a little twist. Alright, I used BFS in the end, but in the end it was easy enough.
 
+As I anticipated, part 2 wants me to move all robots simultaneously. I've no idea what algorithm I should use for this.
+
 ## Day 11: Sprawling Warehouse ⭐
 
 It looks like I'm writing an emulator in Javascript for this. Actually, the language was so simple that it didn't take long at all to complete part 1.
