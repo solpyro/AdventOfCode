@@ -46,6 +46,10 @@ Clearly generating the complete stream is inefficient, but for both the example 
 
 As with yesterday, there must be some special algorithm that I should be using. The naive solution of just adding 100000000000000 to the start clearly isn't enough (as my run on the test data _still_ hasn't completed).
 
+## Day 9: Peaceful Parlor
+
+This one felt daunting, and it took some time to craft the correct logic into code, but now all the examples pass. For some reason though, my solution is not correct.
+
 ## Day 10: Icy Expanse
 
 Here's the A\* day we were waiting for, albeit with a little twist.
