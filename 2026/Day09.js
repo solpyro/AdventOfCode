@@ -192,6 +192,7 @@ function part1(input) {
     const printTime = findPrintTime(reconstructedBoard);
 
     console.log(`Part 1: ${printTime}`);
+    return reconstructedBoard;
 }
 
 console.log("Full tests:");
@@ -213,21 +214,12 @@ L...#...-.
 ..||..-.-.
 ..........`);
 console.log(`Expected: 1853455`);
-printBoard(reconstructBoard(parseInput(`..........
-.|.F..|...
-..|....-..
-...L.F-..J
-L...#...-.
-.....-...|
-..7#L..|..
-|.........
-..||..-.-.
-..........`)));
 
-// function part2(input) {
-// }
+function part2(reconstructedBoard) {
+    // reconstruct the missing traces so that the board is a single loop
+}
 
 console.log("--- Answers ---");
 const input = fs.readFileSync(path.join(__dirname, "Day09.txt"), "utf8").replace(/\r\n/g, "\n").trimEnd();
-part1(input);
-// part2(input);
+// part1(input);
+part2(part1(input));

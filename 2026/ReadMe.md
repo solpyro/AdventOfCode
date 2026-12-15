@@ -51,6 +51,8 @@ As with yesterday, there must be some special algorithm that I should be using. 
 This one felt daunting, and it took some time to craft the correct logic into code, but now all the examples pass. For some reason though, my solution is not correct.
 I had to print my circuit board and then figured the trick was to look for single `.` (vertically or horizontally) and figure out why I hadn't placed something there.
 
+I'm not really sure where to start on part 2...
+
 ## Day 10: Icy Expanse
 
 Here's the A\* day we were waiting for, albeit with a little twist.
