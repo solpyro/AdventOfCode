@@ -108,11 +108,11 @@ function reconstructInnerCells(board, changed) {
             }
 
             //corridor
-            if((!neighbors.top || "LJ-".includes(neighbors.top)) && (!neighbors.bottom || "F7-".includes(neighbors.bottom))) {
+            if((!neighbors.top || "LJ-#".includes(neighbors.top)) && (!neighbors.bottom || "F7-#".includes(neighbors.bottom))) {
                 board[row][col] = '-';
                 changed = true;
             }
-            if((!neighbors.left || "J7|".includes(neighbors.left)) && (!neighbors.right || "LF|".includes(neighbors.right))) {
+            if((!neighbors.left || "J7|#".includes(neighbors.left)) && (!neighbors.right || "LF|#".includes(neighbors.right))) {
                 board[row][col] = '|';
                 changed = true;
             }
