@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const test = fs.readFileSync(path.join(__dirname, "Day11.test"), "utf8").replace(/\r\n/g, "\n").trimEnd();
 
 function tokenize(line) {
     let tokens = line.split(" ");
@@ -53,26 +54,40 @@ function part1(input, target) {
     return operations.reduce((acc, operation) => executeOperation(acc, operation), acc);
 }
 
-let example = part1(`acc = acc + 48 if acc < 460
-acc = 1538 - acc
-acc = 2109 - acc if acc > 1055
-acc = acc + 513
-acc = acc + -8 if acc > 1554
-acc = 3937 - acc
-acc = 4773 - acc if acc > 2385
-acc = acc + 1 if acc > 2380
-acc = 4765 - acc if acc < 2382
-acc = acc + -1 if acc < 2384
-acc = 4769 - acc if acc < 2385
-acc = acc + -359`, 2026)
+let example = part1(test, 2026)
 console.log(`Part 1: ${example} = 3545`);
 
-function part2(input) {
-    // run the programme backwards, inverting each operation, starting from the target value, and find the initial value of acc that would lead to the target value after executing all operations.
-    // note that the conditional should be applied and checked if it _would_ have been applied the other way
+function undoOperation(acc, operation) {
+    // think about how to handle the condition when undoing the operation
+    let newAcc = [];
+    for(let a of acc) {
+        switch(operation.operation) {
+            case "+":
+                newAcc.push(a - operation.value);
+                break;
+            case "-":
+                newAcc.push(operation.value - a);
+                break;
+            default:
+                throw new Error(`Unknown operation: ${operation.operation}`);
+        }
+    }
+    return newAcc;
 }
+
+function part2(input, target) {
+    let operations = parseInput(input);
+    let acc = [target];
+    // run the programme backwards, inverting each operation, starting from the target value, and find the initial value of acc that would lead to the target value after executing all operations.
+    acc = operations.reverse().reduce((acc, operation) => undoOperation(acc, operation), acc);
+    return acc;
+}
+
+let testResult = part2(test, 2026);
+console.log(`Part 2: ${testResult.length} -> ${testResult.join(", ")}`);
 
 console.log("--- Answers ---");
 const input = fs.readFileSync(path.join(__dirname, "Day11.txt"), "utf8").replace(/\r\n/g, "\n").trimEnd();
 console.log(`Part 1: ${part1(input, 2026)}`);
-// console.log(`Part 2: ${part2(input, 2026)}`);
+let result = part2(input, 2026);
+console.log(`Part 2: ${result.length} -> ${result.join(", ")}`);
